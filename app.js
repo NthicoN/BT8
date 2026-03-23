@@ -19,10 +19,15 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C2');
+mongoose.connect('mongodb://localhost:27017/NNPTUD-C2').catch(err => {
+  console.log('MongoDB connection error (will retry):', err.message);
+});
 mongoose.connection.on('connected', () => {
-  console.log("connected");
-})
+  console.log("✓ MongoDB connected");
+});
+mongoose.connection.on('error', (err) => {
+  console.log('MongoDB error:', err.message);
+});
 
 app.use('/api/v1/', require('./routes/index'));
 app.use('/api/v1/users', require('./routes/users'));

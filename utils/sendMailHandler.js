@@ -1,11 +1,11 @@
 let nodemailer = require('nodemailer')
 const transporter = nodemailer.createTransport({
     host: "sandbox.smtp.mailtrap.io",
-    port: 587,
+    port: 2525,
     secure: false,
     auth: {
-        user: "8c9e92e7d0cbb7",
-        pass: "3c33fcd0f73f1a",
+        user: "a94edac861078d",
+        pass: "3f0789c96b5d23",
     },
 });
 
